@@ -199,6 +199,501 @@ img {
   .menue { display: block; }
 }
 
+/* ── Navbar Buttons (as <button> elements) ── */
+.button1-navbar,
+.button2-navbar {
+  cursor: pointer;
+  outline: none;
+}
+
+/* ══════════════════════════════════════════════════
+   CURRENCY SELECTOR
+══════════════════════════════════════════════════ */
+
+/* الزر في الـ navbar */
+.curr-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 7px 12px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(0,0,0,0.1);
+  background: #f9fafb;
+  transition: all 0.2s;
+  user-select: none;
+  white-space: nowrap;
+}
+.curr-btn:hover,
+.curr-btn.open {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.curr-flag {
+  font-size: 18px;
+  line-height: 1;
+}
+.curr-code {
+  font-family: "Cairo", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.curr-chevron {
+  color: var(--text-muted);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+
+/* الـ Dropdown نفسه */
+.curr-dropdown {
+  position: fixed;
+  z-index: 9998;
+  width: 260px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.07);
+  padding: 8px 6px 8px;
+  direction: rtl;
+  overflow: hidden;
+}
+.curr-drop-title {
+  font-family: "Cairo", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 10px 8px;
+  margin: 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  margin-bottom: 4px;
+}
+.curr-drop-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 9px 10px;
+  border-radius: 10px;
+  transition: background 0.15s;
+  text-align: right;
+}
+.curr-drop-item:hover {
+  background: #f3f4f6;
+}
+.curr-drop-item.active {
+  background: var(--primary-light);
+}
+.curr-drop-flag {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.curr-drop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.curr-drop-label {
+  font-family: "Cairo", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.curr-drop-code {
+  font-family: "Tajawal", sans-serif;
+  font-size: 11px;
+  color: var(--text-muted);
+  direction: ltr;
+  text-align: left;
+}
+.curr-drop-check {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* ── Navbar User Avatar ── */
+.nav-user-wrap {
+  position: static; /* نخرج الـ dropdown من سياق الـ positioning هنا */
+}
+
+.nav-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 5px 10px 5px 14px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(255,127,62,0.25);
+  background: var(--primary-light);
+  transition: all 0.2s;
+  user-select: none;
+}
+.nav-user-btn:hover {
+  border-color: var(--primary);
+  background: #ffe8d6;
+}
+
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7f3e, #e56a28);
+  color: #fff;
+  font-family: "Cairo", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(255,127,62,0.35);
+}
+.nav-username {
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* ── Navbar Dropdown ──
+   مرتبط بـ .Navbar مباشرة عشان ما يتقطع
+── */
+.nav-dropdown {
+  position: fixed; /* fixed عشان ما يتأثر بأي overflow فوقيه */
+  min-width: 260px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.16), 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.07);
+  padding: 6px;
+  z-index: 9998;
+  direction: rtl;
+  overflow: hidden;
+}
+
+/* Header قسم المعلومات */
+.nav-drop-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 12px;
+  background: linear-gradient(135deg, #fff8f4, #fff3ec);
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+.nav-drop-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff7f3e, #e56a28);
+  color: #fff;
+  font-family: "Cairo", sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(255,127,62,0.4);
+}
+.nav-drop-text {
+  min-width: 0; /* مهم لتقليص النصوص الطويلة */
+  flex: 1;
+}
+.nav-drop-name {
+  font-family: "Cairo", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-drop-email {
+  font-family: "Tajawal", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: ltr;
+  text-align: left;
+  max-width: 160px;
+}
+
+/* زر تسجيل الخروج */
+.nav-drop-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e53e3e;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background 0.18s;
+  margin-top: 2px;
+}
+.nav-drop-item:hover {
+  background: #fff5f5;
+}
+.nav-drop-item svg {
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════════════════ */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 32px 28px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  direction: rtl;
+}
+
+.auth-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background 0.2s, color 0.2s;
+}
+.auth-close:hover {
+  background: rgba(229, 62, 62, 0.1);
+  color: #e53e3e;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.auth-logo-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  border: 2px solid rgba(255,127,62,0.25);
+}
+.auth-title {
+  font-family: "Cairo", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+.auth-subtitle {
+  font-family: "Tajawal", sans-serif;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Tabs */
+.auth-tabs {
+  position: relative;
+  display: flex;
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+  gap: 0;
+}
+.auth-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: "Cairo", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 9px 0;
+  border-radius: 9px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.25s;
+}
+.auth-tab.active {
+  color: var(--text-main);
+}
+.auth-tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  background: #fff;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: right 0.28s cubic-bezier(0.4,0,0.2,1), left 0.28s cubic-bezier(0.4,0,0.2,1);
+  z-index: 0;
+}
+.auth-tab-indicator.left  { right: 4px; left: auto; }
+.auth-tab-indicator.right { left: 4px; right: auto; }
+
+/* Form */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.auth-field-icon {
+  position: absolute;
+  right: 14px;
+  color: var(--text-muted);
+  font-size: 16px;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.auth-field input {
+  width: 100%;
+  padding: 12px 44px 12px 40px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  font-family: "Tajawal", sans-serif;
+  font-size: 14px;
+  color: var(--text-main);
+  background: #f9fafb;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  direction: rtl;
+}
+.auth-field input:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255,127,62,0.12);
+}
+.auth-field input::placeholder {
+  color: var(--text-light);
+}
+.auth-eye {
+  position: absolute;
+  left: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s;
+}
+.auth-eye:hover { color: var(--primary); }
+
+.auth-error {
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  color: #e53e3e;
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  border-radius: 9px;
+  padding: 9px 12px;
+  margin: 0;
+  text-align: right;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #ff7f3e, #e56a28);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: "Cairo", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255,127,62,0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 2px;
+}
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255,127,62,0.45);
+}
+.auth-submit:active {
+  transform: translateY(0);
+}
+
+.auth-switch {
+  font-family: "Tajawal", sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+}
+.auth-switch button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-family: "Cairo", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0;
+  transition: text-decoration 0.15s;
+}
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-modal { padding: 28px 20px 22px; }
+  .auth-title  { font-size: 19px; }
+}
+
 /* ============================================================
    HERO V2  – Cinematic Full-Screen
 ============================================================ */
@@ -1485,26 +1980,42 @@ img {
 
 /* Phone deco */
 
-/* ── Reels Grid ── */
+/* ── Reels Grid – Instagram-style phone cards ── */
 .reals-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  justify-content: center;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* ── Reel Card ── */
 .reel-card {
   position: relative;
+  width: 220px;           /* عرض ثابت مثل شاشة الجوال */
+  flex-shrink: 0;
   aspect-ratio: 9 / 16;
   border-radius: 20px;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-  transition: box-shadow 0.3s ease;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.14);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .reel-card:hover {
-  box-shadow: 0 12px 40px rgba(0,0,0,0.2), 0 0 0 2px var(--reel-color, var(--primary));
+  box-shadow: 0 16px 48px rgba(0,0,0,0.22), 0 0 0 2px var(--reel-color, var(--primary));
+  transform: translateY(-6px);
+}
+
+/* تكيّف للشاشات المتوسطة */
+@media (max-width: 1024px) {
+  .reel-card { width: 190px; }
+}
+@media (max-width: 768px) {
+  .reel-card { width: 160px; }
+}
+@media (max-width: 540px) {
+  .reals-grid { gap: 12px; }
+  .reel-card  { width: calc(50% - 6px); }
 }
 
 .reel-card__img {

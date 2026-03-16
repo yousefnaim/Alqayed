@@ -21,7 +21,7 @@ const reals = [
     likes: "1.8k",
     music: "صوت الشلالات",
     color: "#ff7f3e",
-    video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
   },
   {
     img: img2,
@@ -31,7 +31,7 @@ const reals = [
     likes: "1.2k",
     music: "موسيقى السفر",
     color: "#10b981",
-    video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
   },
   {
     img: img3,
@@ -41,7 +41,7 @@ const reals = [
     likes: "2.4k",
     music: "أنغام الأناضول",
     color: "#8b5cf6",
-    video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
   },
   {
     img: img4,
@@ -51,7 +51,7 @@ const reals = [
     likes: "3.1k",
     music: "ليالي دبي",
     color: "#f59e0b",
-    video: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+    video: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
   },
 ];
 
@@ -238,7 +238,7 @@ export default function Reals() {
         </div>
       </div>
 
-      {/* ── Video Modal ── */}
+      {/* ── Video Modal – portrait 9:16 ── */}
       <Modal
         title={null}
         open={isModalOpen}
@@ -246,16 +246,32 @@ export default function Reals() {
         footer={null}
         destroyOnHidden
         centered
-        width={680}
-        styles={{ content: { background: "#0d1117", borderRadius: 20, padding: 0, overflow: "hidden" } }}
+        width={360}
+        styles={{
+          content: {
+            background: "#000",
+            borderRadius: 24,
+            padding: 0,
+            overflow: "hidden",
+          },
+          mask: { backdropFilter: "blur(8px)" },
+        }}
       >
-        <video
-          width="100%"
-          autoPlay
-          controls
-          src={currentVideo}
-          style={{ display: "block", borderRadius: 20 }}
-        />
+        <div style={{ position: "relative", paddingBottom: "177.78%", background: "#000" }}>
+          <video
+            autoPlay
+            controls
+            src={currentVideo}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+            }}
+          />
+        </div>
       </Modal>
     </section>
   );

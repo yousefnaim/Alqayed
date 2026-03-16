@@ -151,11 +151,11 @@ export default function Contact() {
               <div className="footer-contact-list">
                 <div className="footer-contact-item">
                   <EmailOutlinedIcon />
-                  <span>hello@alqaed.com</span>
+                  <span>yousefnaim047@gmail.com</span>
                 </div>
                 <div className="footer-contact-item">
                   <CallIcon />
-                  <span dir="ltr">+971 58 227 5000</span>
+                  <span dir="ltr">+972566007606</span>
                 </div>
                 <div className="footer-contact-item">
                   <LocationOnOutlinedIcon />
@@ -241,7 +241,7 @@ export default function Contact() {
           <p className="footer-made-with">
             مصنوع بـ
             <FavoriteIcon style={{ fontSize: "14px", color: "#f43f5e", verticalAlign: "middle", margin: "0 3px" }} />
-            للمسافرين العرب
+            يوسف نعيم 
           </p>
         </div>
       </motion.div>
